@@ -30,8 +30,9 @@ export default function SiteCard({ site, index, onOpen }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.1, ease, delay: 0.5 + index * 0.15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 1.1, ease, delay: 0.2 + index * 0.12 }}
       className="group relative"
     >
       <button

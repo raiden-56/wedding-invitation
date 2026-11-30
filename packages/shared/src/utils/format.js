@@ -32,3 +32,15 @@ export const dotDate = (iso, tz, sep = ' · ') => {
 };
 
 export const timeRange = (start, end, tz) => (end ? `${time(start, tz)} – ${time(end, tz)}` : time(start, tz));
+
+/**
+ * Birthdays repeat yearly. Given 'MM-DD', returns whether today is the day (viewer's local date)
+ * and the ISO timestamp of the next occurrence (for a countdown).
+ */
+export function birthdayStatus(monthDay, now = new Date()) {
+  const [m, d] = monthDay.split('-').map(Number);
+  const isToday = now.getMonth() + 1 === m && now.getDate() === d;
+  let next = new Date(now.getFullYear(), m - 1, d);
+  if (next <= now && !isToday) next = new Date(now.getFullYear() + 1, m - 1, d);
+  return { isToday, next: next.toISOString() };
+}

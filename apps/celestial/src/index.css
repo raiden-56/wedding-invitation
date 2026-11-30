@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-night: #0b1026;
+  --color-deep: #121a3a;
+  --color-indigo: #1c2550;
+  --color-silver: #c9cfe6;
+  --color-mist: #8e97bd;
+  --color-gold: #e8c987;
+  --color-ivory: #f5f1e6;
+
+  --font-display: "Marcellus", ui-serif, Georgia, serif;
+  --font-thin: "Italiana", ui-serif, Georgia, serif;
+  --font-sans: "Josefin Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-night font-sans font-light text-silver antialiased;
+}
+
+::selection {
+  background: #e8c987;
+  color: #0b1026;
+}
+
+.eyebrow {
+  @apply text-[10px] font-normal uppercase tracking-[0.42em] sm:text-[11px];
+}
+
+.glass {
+  background: linear-gradient(160deg, rgba(28, 37, 80, 0.55), rgba(11, 16, 38, 0.55));
+  border: 1px solid rgba(201, 207, 230, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glow {
+  text-shadow: 0 0 24px rgba(232, 201, 135, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

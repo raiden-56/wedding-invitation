@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-ivory: #fff7f3;
+  --color-blush: #f7c6cf;
+  --color-rose: #e79aa8;
+  --color-rosewood: #b8586b;
+  --color-peach: #f7d2bd;
+  --color-champagne: #d8b26e;
+  --color-wine: #5a2a36;
+
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Lora", ui-serif, Georgia, serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  @apply bg-ivory font-serif text-wine antialiased;
+}
+::selection {
+  background: #f7c6cf;
+}
+.eyebrow {
+  @apply font-sans text-[11px] uppercase tracking-[0.35em];
+}
+.blush-wash {
+  background-image:
+    radial-gradient(45% 40% at 20% 20%, rgba(247, 198, 207, 0.6), transparent 70%),
+    radial-gradient(40% 40% at 85% 80%, rgba(247, 210, 189, 0.6), transparent 70%);
+}
+.lined {
+  background-image: repeating-linear-gradient(transparent 0 38px, rgba(231, 154, 168, 0.25) 38px 39px);
+}
+.flip {
+  perspective: 1200px;
+}
+.face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-kasavu: #fbf6ea;
+  --color-mundu: #f3ead4;
+  --color-zari: #b88a2e;
+  --color-zari-light: #e2c27a;
+  --color-leaf: #2f5d3a;
+  --color-leaf-light: #6f9a62;
+  --color-kumkum: #8a2b1f;
+  --color-teak: #4a3520;
+
+  --font-display: "Prata", ui-serif, Georgia, serif;
+  --font-sans: "Mukta", ui-sans-serif, system-ui, sans-serif;
+  --font-mal: "Manjari", "Nirmala UI", sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-kasavu font-sans text-teak antialiased;
+}
+
+::selection {
+  background: #e2c27a;
+  color: #4a3520;
+}
+
+.eyebrow {
+  @apply text-[11px] font-medium uppercase tracking-[0.3em];
+}
+
+/* The kasavu border: a broad zari band with fine lines either side, like a Kerala saree */
+.kasavu-band {
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    #b88a2e 3px 4px,
+    transparent 4px 7px,
+    #d9b665 7px 15px,
+    transparent 15px 18px,
+    #b88a2e 18px 19px,
+    transparent 19px
+  );
+}
+.kasavu-band-v {
+  width: 22px;
+  background: linear-gradient(
+    to right,
+    transparent 0 3px,
+    #b88a2e 3px 4px,
+    transparent 4px 7px,
+    #d9b665 7px 15px,
+    transparent 15px 18px,
+    #b88a2e 18px 19px,
+    transparent 19px
+  );
+}
+
+/* Palm-leaf manuscript (thaliyola) texture */
+.ola {
+  background:
+    repeating-linear-gradient(90deg, rgba(74, 53, 32, 0.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #ecd9ad, #e2c98f);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

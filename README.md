@@ -1,16 +1,31 @@
 # The Invitation Atelier
 
-A dashboard plus three bespoke, cinematic Indian wedding invitation websites.
-Each invitation is its own React app on its own port; the dashboard cards redirect to them.
+A dashboard of bespoke, cinematic Indian invitation and wishes websites — weddings, birthdays, baby shower,
+naming ceremony and family functions. Every design is its own React app; the dashboard cards open them.
 
-| App | Folder | Port | Style |
-| --- | --- | --- | --- |
-| **Atelier dashboard** | `apps/dashboard` | **5170** | Collection page with three cards |
-| **I · Ivory & Gold** | `apps/ivory-gold` | **5171** | Classic luxury: ivory, beige, champagne gold, wax-sealed envelope |
-| **II · Royal Burgundy** | `apps/royal-burgundy` | **5172** | Palace royale: burgundy & gold, opening palace doors, four events |
-| **III · The Editorial** | `apps/editorial` | **5173** | Minimal magazine: oversized Bodoni, whitespace, photo essay |
+**Live:** <https://raiden-56.github.io/wedding-invitation/>
 
-Built with **React 19, Vite, Tailwind CSS v4, Framer Motion, Lucide icons and Lenis** smooth scrolling.
+Built with **React 19, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, Lenis** smooth scrolling and
+**canvas-confetti**.
+
+## The collection
+
+| Category | Design | Folder | Local port | Hosted path |
+| --- | --- | --- | --- | --- |
+| — | **Dashboard** | `apps/dashboard` | 5170 | `/` |
+| Wedding | I · Ivory & Gold | `apps/ivory-gold` | 5171 | `/ivory/` |
+| Wedding | II · Royal Burgundy | `apps/royal-burgundy` | 5172 | `/royal/` |
+| Wedding | III · The Editorial | `apps/editorial` | 5173 | `/editorial/` |
+| Wedding | IV · Botanical Garden | `apps/garden` | 5174 | `/garden/` |
+| Wedding | V · Celestial Night | `apps/celestial` | 5175 | `/celestial/` |
+| Wedding | VI · Kasavu Kerala | `apps/kasavu` | 5176 | `/kasavu/` |
+| Wedding | VII · Bollywood Premiere | `apps/bollywood` | 5177 | `/bollywood/` |
+| Birthday | Pastel Dreams | `apps/birthday-pastel` | 5178 | `/birthday-pastel/` |
+| Birthday | Love Letter | `apps/birthday-love` | 5179 | `/birthday-love/` |
+| Birthday | Black & Gold Gala | `apps/birthday-gold` | 5180 | `/birthday-gold/` |
+| Baby Shower | Little Miracle (Seemantham) | `apps/baby-shower` | 5181 | `/baby-shower/` |
+| Naming Ceremony | Little Star (Namakaranam) | `apps/naming-ceremony` | 5182 | `/naming-ceremony/` |
+| Family Functions | Celebrate (configurable) | `apps/family-function` | 5183 | `/family-function/` |
 
 ## Run it
 
@@ -18,69 +33,58 @@ Requires Node.js 20+.
 
 ```bash
 npm install
-npm run dev          # starts all four apps at once
+npm run dev                    # every app at once, each on its own port
+npm run dev:one apps/garden    # just one app
 ```
 
-Then open <http://localhost:5170> and pick a card.
+Open <http://localhost:5170> and pick a card. `npm run build` builds everything; `npm run preview` serves the builds.
 
-Run a single app: `npm run dev:dashboard`, `npm run dev:ivory`, `npm run dev:royal`, `npm run dev:editorial`.
+## Personalise a design
 
-Production: `npm run build` then `npm run preview` (same ports).
-To test on a phone on the same Wi-Fi, add `--host` to an app's `dev` script.
+Each app keeps all its content in **one data file** — names, dates, venues, story, photos, messages:
 
-## Live site (GitHub Pages)
+- Weddings: `apps/<design>/src/data/wedding.js`
+- Birthdays: `apps/birthday-*/src/data/birthday.js`
+- Baby shower / naming ceremony: `apps/<design>/src/data/event.js`
 
-<https://raiden-56.github.io/wedding-invitation/>
+**Dates** are ISO strings with the venue offset (`2027-02-13T09:15:00+05:30`); they drive the displayed times,
+countdowns and calendar files. Birthdays use `'MM-DD'` and count down to the next one (or celebrate on the day).
 
-On GitHub Pages everything is one static site, so instead of ports each invitation lives in a sub-folder:
+**Photos** are Unsplash placeholders served responsively. Use your own by dropping files into the app's `public/photos/`
+and referencing them as `'/photos/name.jpg'`.
 
-| App | URL |
-| --- | --- |
-| Dashboard | `/wedding-invitation/` |
-| Ivory & Gold | `/wedding-invitation/ivory/` |
-| Royal Burgundy | `/wedding-invitation/royal/` |
-| The Editorial | `/wedding-invitation/editorial/` |
+**Music** (birthday, baby shower, naming ceremony): starts only after the visitor taps, with play/pause and mute
+controls. With `music: null` a built-in music-box melody plays (Happy Birthday or a lullaby, both public domain, no file
+needed). To use your own song, put an mp3 in `public/music/` and set `music: '/music/song.mp3'`.
 
-Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds all four apps with
-`PAGES_REPO=<repo> npm run build:pages` and publishes the combined `_site/` folder to the `gh-pages` branch.
-GitHub Pages serves that branch (Settings → Pages → Source: *Deploy from a branch* → `gh-pages` / root).
+**RSVP** (Botanical Garden, Bollywood): set `rsvp.whatsapp` (country code + number) and `rsvp.email` — the form composes
+the reply and opens WhatsApp or the mail app.
 
-To build the hosted version locally: `PAGES_REPO=wedding-invitation npm run build:pages` (output in `_site/`).
+**Name reveal** (naming ceremony): `nameReveal.enabled: false` hides it; `keepSecret: true` shows "The Name Will Be
+Revealed Soon".
 
-## Personalise an invitation
-
-All content lives in one file per invitation. Change names, families, dates, venues, story and photos there; nothing else needs editing.
-
-- `apps/ivory-gold/src/data/wedding.js`
-- `apps/royal-burgundy/src/data/wedding.js`
-- `apps/editorial/src/data/wedding.js`
-
-**Dates** are ISO strings with the venue's offset, e.g. `2027-02-13T09:15:00+05:30`. They drive the displayed dates/times, the live countdown and the calendar files. Times always display in the venue's time zone (`timeZone`), whatever the guest's location.
-
-**Venues** take `name`, `address` and optional `lat`/`lng`. With coordinates, directions are pin-exact; without them, Google/Apple Maps search the name and address.
-
-**Photos** are Unsplash placeholders, served responsively (auto WebP/AVIF, sized `srcset`). To use your own, drop files in the app's `public/photos/` and reference them as `'/photos/hero.jpg'`.
-
-**Ports** are defined once in `packages/shared/src/sites.js` (`PORTS`); the Vite servers and dashboard links both read from it. Dashboard card text, cover images and palettes are there too.
-
-## What's inside
+## Shared package (`packages/shared`)
 
 ```
-packages/shared/        Shared logic used by every invitation
-  src/hooks/            useCountdown, useCopyToClipboard, useLockBodyScroll, useScrolled, useActiveSection
-  src/utils/calendar.js .ics generation + download, Google Calendar links
-  src/utils/maps.js     Google Maps / Apple Maps directions, map embeds
-  src/utils/format.js   Venue-time-zone date formatting
-  src/utils/scroll.js   Lenis smooth scroll + scrollToId
-  src/components/       <Img> (responsive, lazy, fade-in) and <Lightbox> (keyboard + swipe)
-  src/sites.js          Port + dashboard registry
-apps/<invitation>/src/
-  data/wedding.js       ← all editable content
-  components/           One file per section (Intro, Hero, Invitation, Story, Gallery, ...)
+src/sites.js              Ports, hosted paths, categories and dashboard cards (single source of truth)
+src/hooks/                useCountdown, useCopyToClipboard, useLockBodyScroll, useScrolled, useActiveSection
+src/utils/calendar.js     .ics generation/download, Google Calendar links
+src/utils/maps.js         Google / Apple Maps directions, map embeds
+src/utils/format.js       Venue-time-zone dates, birthdayStatus()
+src/utils/rsvp.js         WhatsApp / email RSVP links
+src/components/           Img, Lightbox, SiteNav, Reveal / ImageReveal / Line motion primitives
+src/celebration/          Background music, confetti & fireworks, Floaters, Cake, GiftBox, Envelope, useTypewriter
+vite.js                   Shared Vite config: local ports vs GitHub Pages sub-folders
 ```
 
-### Features by invitation
+## Adding a new design
 
-- **Ivory & Gold**: wax-seal envelope opening, hero with Ken Burns zoom, formal invitation card with muhurtham, four-chapter love story with arched frames, masonry gallery + lightbox, ceremony details with live countdown, Google/Apple Maps, copy address, .ics, separate reception section, finale.
-- **Royal Burgundy**: palace doors that swing open from a gold seal, letterboxed cinematic title, families' invitation with Devanagari invocation, scroll-drawn journey timeline, full-screen auto-playing gallery with thumbnails + lightbox, Haldi / Mehendi / Wedding / Reception cards each with directions and calendar, dial countdown, venue map embed, "all events" .ics download.
-- **The Editorial**: minimal cover with rotating "open" button, magazine-cover hero, typographic invitation, alternating editorial timeline, asymmetric photo essay + lightbox, wedding-day details with countdown, full-bleed reception, thank-you spread, full-screen menu.
+1. Copy an app folder in `apps/` and rename it (and its `package.json` name).
+2. Add an entry to `sites` in `packages/shared/src/sites.js` (id, port, path, category, card text) and the
+   id → folder mapping in `scripts/assemble-pages.mjs`; set `appConfig('<id>', command)` in its `vite.config.js`.
+3. `npm install`, then `npm run dev`. Scripts discover apps automatically.
+
+## Hosting (GitHub Pages)
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml`: it builds all apps with
+`PAGES_REPO=<repo> npm run build:pages` and publishes `_site/` to the `gh-pages` branch, which Pages serves.

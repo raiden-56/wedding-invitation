@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-onyx: #0b0b0c;
+  --color-charcoal: #1e1e21;
+  --color-smoke: #2b2b30;
+  --color-gold: #d4af6a;
+  --color-gold-light: #f3e6c5;
+  --color-gold-deep: #9c7a3c;
+  --color-pearl: #f5f1e8;
+
+  --font-display: "Cinzel", ui-serif, Georgia, serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  @apply bg-onyx font-sans font-light text-pearl antialiased;
+}
+::selection {
+  background: #d4af6a;
+  color: #0b0b0c;
+}
+.eyebrow {
+  @apply text-[10px] font-normal uppercase tracking-[0.45em] sm:text-[11px];
+}
+.gold-foil {
+  background: linear-gradient(110deg, #9c7a3c 0%, #d4af6a 25%, #fff3d0 45%, #d4af6a 60%, #9c7a3c 85%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil 6s linear infinite;
+}
+@keyframes foil {
+  to {
+    background-position: 220% center;
+  }
+}
+.gold-line {
+  background: linear-gradient(90deg, transparent, #d4af6a, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

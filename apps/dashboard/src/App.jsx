@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Terminal } from 'lucide-react';
-import { isHosted, sites, siteUrl, PORTS } from '@wedding/shared';
+import { categories, isHosted, publishedSites as sites, siteUrl, PORTS } from '@wedding/shared';
 import SiteCard from './components/SiteCard.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -62,15 +62,49 @@ export default function App() {
           transition={{ duration: 1, delay: 0.6 }}
           className="mx-auto mt-7 max-w-xl font-serif text-lg italic leading-relaxed text-parchment/70 sm:text-xl"
         >
-          Three bespoke digital wedding invitations, each with its own story, palette and opening ritual.
-          Choose a card to step inside.
+          Bespoke digital invitations and wishes for every family celebration, each with its own story, palette and
+          opening ritual. Choose a card to step inside.
         </motion.p>
+        <motion.nav
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.8 }}
+          className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2"
+          aria-label="Categories"
+        >
+          {categories.filter((c) => sites.some((s) => s.category === c.id)).map((c) => (
+            <a
+              key={c.id}
+              href={`#${c.id}`}
+              className="rounded-full border border-champagne/30 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-parchment/80 transition hover:border-champagne hover:bg-champagne hover:text-night"
+            >
+              {c.title} <span className="text-champagne/70">· {sites.filter((s) => s.category === c.id).length}</span>
+            </a>
+          ))}
+        </motion.nav>
       </header>
 
-      <main className="relative mx-auto mt-14 grid max-w-7xl gap-6 px-5 pb-10 sm:mt-20 md:grid-cols-3 lg:gap-8 lg:px-10">
-        {sites.map((site, i) => (
-          <SiteCard key={site.id} site={site} index={i} onOpen={() => open(site)} />
-        ))}
+      <main className="relative mx-auto max-w-7xl px-5 pb-10 lg:px-10">
+        {categories.map((c) => {
+          const list = sites.filter((s) => s.category === c.id);
+          if (!list.length) return null;
+          return (
+            <section key={c.id} id={c.id} className="scroll-mt-6 pt-20 sm:pt-24">
+              <div className="mb-10 flex flex-col items-center gap-3 text-center">
+                <p className="text-[11px] uppercase tracking-[0.45em] text-champagne">{list.length} {list.length > 1 ? 'designs' : 'design'}</p>
+                <h2 className="font-serif text-4xl font-light sm:text-5xl">{c.title}</h2>
+                <p className="max-w-lg font-serif text-lg italic text-parchment/60">{c.blurb}</p>
+              </div>
+              <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
+                {list.map((site, i) => (
+                  <div key={site.id} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-22px)]">
+                    <SiteCard site={site} index={i} onOpen={() => open(site)} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </main>
 
       <footer className="relative mx-auto max-w-7xl px-6 pb-14 pt-8 lg:px-10">

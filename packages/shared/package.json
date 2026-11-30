@@ -13,6 +13,10 @@
     "framer-motion": "*",
     "lenis": "*",
     "lucide-react": "*",
-    "react": "*"
+    "react": "*",
+    "canvas-confetti": "*"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4"
   }
 }

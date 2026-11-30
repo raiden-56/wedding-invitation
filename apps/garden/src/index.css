@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-cream: #f7f3ec;
+  --color-linen: #efe8dc;
+  --color-sage-light: #c9d5c0;
+  --color-sage: #8fa58a;
+  --color-sage-deep: #3f5243;
+  --color-moss: #2f3a31;
+  --color-blush: #e9c4be;
+  --color-rose: #c98e86;
+  --color-peach: #f2d7a6;
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-script: "Parisienne", cursive;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-cream font-sans text-moss antialiased;
+}
+
+::selection {
+  background: #e9c4be;
+  color: #2f3a31;
+}
+
+.eyebrow {
+  @apply text-[10px] font-semibold uppercase tracking-[0.35em] sm:text-[11px];
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* soft watercolour wash */
+.wash {
+  background-image:
+    radial-gradient(40% 35% at 12% 18%, rgba(201, 213, 192, 0.55), transparent 70%),
+    radial-gradient(35% 30% at 88% 12%, rgba(233, 196, 190, 0.45), transparent 70%),
+    radial-gradient(45% 40% at 80% 90%, rgba(201, 213, 192, 0.4), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

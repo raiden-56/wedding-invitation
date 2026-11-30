@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-ivory: #fffbf2;
+  --color-butter: #f6e7b8;
+  --color-peach: #f7d1ba;
+  --color-sky: #cfe4f5;
+  --color-gold: #b8862e;
+  --color-gold-light: #e2c27a;
+  --color-bark: #4b3a26;
+
+  --font-serif: "Gilda Display", ui-serif, Georgia, serif;
+  --font-script: "Alex Brush", cursive;
+  --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: "Tiro Devanagari Sanskrit", "Nirmala UI", serif;
+  --font-kannada: "Noto Serif Kannada", "Nirmala UI", serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  @apply bg-ivory font-sans text-bark antialiased;
+}
+::selection {
+  background: #f6e7b8;
+}
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.32em];
+}
+.sunrise {
+  background-image:
+    radial-gradient(45% 40% at 20% 15%, rgba(246, 231, 184, 0.8), transparent 70%),
+    radial-gradient(40% 35% at 85% 20%, rgba(247, 209, 186, 0.6), transparent 70%),
+    radial-gradient(45% 40% at 60% 95%, rgba(207, 228, 245, 0.55), transparent 70%);
+}
+/* Ornamental double border (traditional card) */
+.ornate {
+  border: 1px solid rgba(184, 134, 46, 0.55);
+  box-shadow:
+    inset 0 0 0 6px #fffbf2,
+    inset 0 0 0 7px rgba(184, 134, 46, 0.35);
+}
+.gold-text {
+  background: linear-gradient(110deg, #8a6420, #e2c27a 40%, #b8862e 60%, #8a6420);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: g 6s linear infinite;
+}
+@keyframes g {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

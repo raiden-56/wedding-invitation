@@ -2,20 +2,17 @@
   "name": "wedding-invitations",
   "private": true,
   "version": "1.0.0",
-  "description": "The Invitation Atelier: a dashboard plus three bespoke Indian wedding invitation websites, each on its own port.",
+  "description": "The Invitation Atelier: a dashboard of bespoke Indian invitation and wishes websites (weddings, birthdays, baby shower, naming ceremony, family functions), each its own app.",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "scripts": {
-    "dev": "concurrently -k -n atelier,ivory,royal,editorial -c yellow,white,red,gray \"npm run dev -w apps/dashboard\" \"npm run dev -w apps/ivory-gold\" \"npm run dev -w apps/royal-burgundy\" \"npm run dev -w apps/editorial\"",
-    "dev:dashboard": "npm run dev -w apps/dashboard",
-    "dev:ivory": "npm run dev -w apps/ivory-gold",
-    "dev:royal": "npm run dev -w apps/royal-burgundy",
-    "dev:editorial": "npm run dev -w apps/editorial",
-    "build": "npm run build -w apps/dashboard -w apps/ivory-gold -w apps/royal-burgundy -w apps/editorial",
-    "preview": "concurrently -k -n atelier,ivory,royal,editorial -c yellow,white,red,gray \"npm run preview -w apps/dashboard\" \"npm run preview -w apps/ivory-gold\" \"npm run preview -w apps/royal-burgundy\" \"npm run preview -w apps/editorial\"",
-    "build:pages": "npm run build && node scripts/assemble-pages.mjs"
+    "dev": "node scripts/run-all.mjs dev",
+    "build": "node scripts/build-all.mjs",
+    "build:pages": "node scripts/build-all.mjs && node scripts/assemble-pages.mjs",
+    "preview": "node scripts/run-all.mjs preview",
+    "dev:one": "npm run dev -w"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"

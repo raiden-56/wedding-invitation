@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-poster: #f4e7cf;
+  --color-paper: #fbf3e2;
+  --color-mustard: #e2a72e;
+  --color-chilli: #b3261e;
+  --color-teal: #1d3b44;
+  --color-pink: #e86a8e;
+  --color-ink: #1a1412;
+
+  --font-display: "Abril Fatface", ui-serif, Georgia, serif;
+  --font-hindi: "Rozha One", "Nirmala UI", serif;
+  --font-condensed: "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-poster font-sans text-ink antialiased;
+}
+
+::selection {
+  background: #e2a72e;
+  color: #1a1412;
+}
+
+/* Retro 3D poster type */
+.poster-type {
+  color: #fbf3e2;
+  text-shadow:
+    2px 2px 0 #b3261e,
+    4px 4px 0 #b3261e,
+    6px 6px 0 #1a1412;
+}
+.poster-type-dark {
+  color: #b3261e;
+  text-shadow:
+    2px 2px 0 #e2a72e,
+    4px 4px 0 #1a1412;
+}
+
+@layer components {
+/* Film grain + scratches */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+}
+
+/* Film-strip sprocket holes */
+.sprockets {
+  height: 18px;
+  background: #1a1412
+    repeating-linear-gradient(90deg, transparent 0 10px, #fbf3e2 10px 22px, transparent 22px 34px);
+  background-size: 34px 8px;
+  background-repeat: repeat-x;
+  background-position: 0 5px;
+}
+
+/* Theatre marquee bulbs */
+.marquee-bulbs {
+  background-image: radial-gradient(circle, #ffe9a8 0 3px, rgba(255, 210, 110, 0.4) 4px, transparent 6px);
+  background-size: 22px 22px;
+  animation: bulbs 1.2s steps(2) infinite;
+}
+@keyframes bulbs {
+  50% {
+    background-position: 11px 0;
+  }
+}
+
+/* Ticket perforation */
+.perforated {
+  background-image: radial-gradient(circle at 0 50%, transparent 10px, var(--color-paper) 11px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
