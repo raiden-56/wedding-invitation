@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+/* Colours and fonts come from CSS variables set by the active occasion theme (config/themes.js). */
+:root {
+  --c-bg: #fbf5ec;
+  --c-surface: #ffffff;
+  --c-primary: #9e3d22;
+  --c-accent: #e8b04b;
+  --c-text: #3d2a1e;
+  --c-muted: #7a6352;
+  --c-soft: #f3e3c8;
+  --f-display: "Marcellus", serif;
+  --f-script: "Great Vibes", cursive;
+  --f-body: "Jost", sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-primary: var(--c-primary);
+  --color-accent: var(--c-accent);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-soft: var(--c-soft);
+  --font-display: var(--f-display);
+  --font-script: var(--f-script);
+  --font-sans: var(--f-body);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  @apply bg-bg font-sans text-text antialiased;
+  transition: background-color 0.6s ease;
+}
+.eyebrow {
+  @apply text-[11px] font-medium uppercase tracking-[0.32em];
+}
+.wash {
+  background-image:
+    radial-gradient(45% 40% at 15% 20%, color-mix(in srgb, var(--c-soft) 85%, transparent), transparent 70%),
+    radial-gradient(40% 35% at 85% 85%, color-mix(in srgb, var(--c-accent) 22%, transparent), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

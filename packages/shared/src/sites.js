@@ -234,7 +234,6 @@ export const sites = [
   /* ───────────── Family functions (one configurable system) ───────────── */
   {
     id: 'celebrate',
-    draft: true, // hidden until the app is built
     port: PORTS.celebrate,
     path: 'family-function/',
     category: 'family',
