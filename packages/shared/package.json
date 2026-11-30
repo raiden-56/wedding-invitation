@@ -1,0 +1,18 @@
+{
+  "name": "@wedding/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./sites": "./src/sites.js",
+    "./vite": "./vite.js"
+  },
+  "peerDependencies": {
+    "framer-motion": "*",
+    "lenis": "*",
+    "lucide-react": "*",
+    "react": "*"
+  }
+}

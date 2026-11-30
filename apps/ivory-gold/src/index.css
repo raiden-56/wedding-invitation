@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-ivory: #fbf7f0;
+  --color-cream: #f4ecdf;
+  --color-beige: #e9dcc6;
+  --color-sand: #d9c7a7;
+  --color-champagne: #c8a96a;
+  --color-gold: #b08d4c;
+  --color-gold-deep: #8c6a2f;
+  --color-clay: #8e5b4a;
+  --color-umber: #5b4636;
+  --color-ink: #2e241c;
+
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  @apply bg-ivory font-sans text-ink antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #e9dcc6;
+  color: #2e241c;
+}
+
+/* Paper grain over ivory surfaces */
+.paper {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(ellipse at top, rgba(255, 255, 255, 0.7), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .32 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.paper-cream {
+  background-color: var(--color-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .32 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #8c6a2f 0%, #c8a96a 30%, #f1dfae 50%, #c8a96a 70%, #8c6a2f 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gold-shimmer {
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.eyebrow {
+  @apply text-[10px] font-normal uppercase tracking-[0.42em] sm:text-[11px];
+}
+
+/* Double hairline frame used by cards (pair with `relative` or `absolute`) */
+@layer components {
+  .frame::before,
+  .frame::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .frame::before {
+    inset: 10px;
+    border: 1px solid rgba(176, 141, 76, 0.45);
+  }
+  .frame::after {
+    inset: 15px;
+    border: 1px solid rgba(176, 141, 76, 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

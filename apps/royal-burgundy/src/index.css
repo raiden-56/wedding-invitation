@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-wine-950: #22050c;
+  --color-wine-900: #3a0a14;
+  --color-wine-800: #5a0f1e;
+  --color-wine-700: #7a1f2b;
+  --color-wine-600: #96303b;
+  --color-gold: #d4af6a;
+  --color-gold-light: #f0dcaa;
+  --color-gold-deep: #a9823b;
+  --color-ivory: #fbf5e9;
+  --color-cream: #f3e8d2;
+  --color-antique: #e9d9b8;
+  --color-cocoa: #4a2a21;
+
+  --font-display: "Cinzel", ui-serif, Georgia, serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: "Tiro Devanagari Hindi", "Nirmala UI", "Mangal", serif;
+
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  @apply bg-wine-900 font-sans text-ivory antialiased;
+}
+
+::selection {
+  background: #d4af6a;
+  color: #3a0a14;
+}
+
+.gold-foil {
+  background: linear-gradient(110deg, #a9823b 0%, #d4af6a 22%, #fff1c9 42%, #d4af6a 58%, #a9823b 80%, #e6c98a 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil 7s linear infinite;
+}
+@keyframes foil {
+  to {
+    background-position: 220% center;
+  }
+}
+
+.label {
+  @apply font-display text-[10px] uppercase tracking-[0.38em] sm:text-[11px];
+}
+
+/* Velvet burgundy surface with subtle damask */
+.velvet {
+  background-color: var(--color-wine-900);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(150, 48, 59, 0.45), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(34, 5, 12, 0.8), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4af6a' stroke-opacity='.07' stroke-width='.8'%3E%3Cpath d='M32 4 L44 20 L32 36 L20 20 Z'/%3E%3Cpath d='M0 36 L12 52 L0 68 M64 36 L52 52 L64 68'/%3E%3Ccircle cx='32' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Antique cream paper */
+.parchment {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(ellipse at center, rgba(255, 250, 238, 0.9), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ornamental border strip */
+.royal-border {
+  height: 18px;
+  background-repeat: repeat-x;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cg fill='none' stroke='%23d4af6a' stroke-width='.9'%3E%3Cpath d='M0 9 H8 M28 9 H36'/%3E%3Cpath d='M18 2 L25 9 L18 16 L11 9 Z'/%3E%3Ccircle cx='18' cy='9' r='1.6' fill='%23d4af6a'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
