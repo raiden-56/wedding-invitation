@@ -17,6 +17,10 @@ export const PORTS = {
   babyshower: 5181,
   naming: 5182,
   celebrate: 5183,
+  fbTwinkle: 5184,
+  fbJungle: 5185,
+  fbOnederland: 5186,
+  fbSea: 5187,
 };
 
 export const sites = [
@@ -249,6 +253,76 @@ export const sites = [
     palette: ['#FBF5EC', '#E8B04B', '#9E3D22', '#3D5A40'],
     features: ['6 occasion themes', 'Central config', 'Toggle sections', 'Live theme switch'],
   },
+
+  /* ───────────── First birthday ───────────── */
+  {
+    id: 'fbTwinkle',
+    port: PORTS.fbTwinkle,
+    path: 'first-birthday-star/',
+    category: 'firstbirthday',
+    number: 'I',
+    name: 'Twinkle Little Star',
+    style: 'Starry Night',
+    couple: 'Aarav turns ONE',
+    date: '16 January 2027',
+    place: 'Bengaluru',
+    description:
+      'A dreamy navy-and-gold night sky: light up the stars to begin, a month-by-month first year, a one-candle cake smash and a WhatsApp RSVP.',
+    cover: 'https://images.unsplash.com/photo-1660476234296-9758ede11977',
+    palette: ['#F6F4FB', '#2E3A7B', '#F2C75C', '#E7E9F7'],
+    features: ['Star-lighting intro', '12 milestones', 'Cake smash', 'Twinkle melody'],
+  },
+  {
+    id: 'fbJungle',
+    port: PORTS.fbJungle,
+    path: 'first-birthday-jungle/',
+    category: 'firstbirthday',
+    number: 'II',
+    name: 'Wild ONE',
+    style: 'Jungle Safari',
+    couple: 'Vihaan turns ONE',
+    date: '6 February 2027',
+    place: 'Gurugram',
+    description:
+      'A sunny jungle safari with leafy frames and cuddly animals: part the leaves to enter, roar through the first year and RSVP for the wild party.',
+    cover: 'https://images.unsplash.com/photo-1617331140180-e8262094733a',
+    palette: ['#FBF6E9', '#3E7B3A', '#F4B942', '#E7F0D8'],
+    features: ['Jungle leaves intro', 'Animal friends', 'Milestones', 'RSVP'],
+  },
+  {
+    id: 'fbOnederland',
+    port: PORTS.fbOnederland,
+    path: 'first-birthday-onederland/',
+    category: 'firstbirthday',
+    number: 'III',
+    name: 'ONE-derland',
+    style: 'Pastel Rainbow',
+    couple: 'Anaya turns ONE',
+    date: '13 March 2027',
+    place: 'Mumbai',
+    description:
+      'A whimsical pastel rainbow world: a hot-air balloon floats you in, clouds drift by and every month of Anaya’s first year gets its moment.',
+    cover: 'https://images.unsplash.com/photo-1552788960-65fcafe071a5',
+    palette: ['#FFF7FB', '#E05A92', '#8FD3F4', '#FDE6F0'],
+    features: ['Balloon float intro', 'Rainbow hero', 'Milestones', 'Cake smash'],
+  },
+  {
+    id: 'fbSea',
+    port: PORTS.fbSea,
+    path: 'first-birthday-sea/',
+    category: 'firstbirthday',
+    number: 'IV',
+    name: 'Under the Sea',
+    style: 'Ocean Splash',
+    couple: 'Kiaan turns ONE',
+    date: '3 April 2027',
+    place: 'Kochi',
+    description:
+      'A splashy ocean adventure: dive in past bubbles and a friendly whale, through a porthole hero, a first-year voyage and a party by the backwaters.',
+    cover: 'https://images.unsplash.com/photo-1780329930345-19a7f25e5fc6',
+    palette: ['#F2FAFC', '#1679A8', '#FFC27A', '#D9F1F6'],
+    features: ['Dive-in intro', 'Bubbles & whale', 'Milestones', 'RSVP'],
+  },
 ];
 
 /** Sites shown on the dashboard (drafts are hidden). */
@@ -260,6 +334,7 @@ export const categories = [
   { id: 'birthday', title: 'Birthday Wishes', blurb: 'Personal birthday surprises with music, candles to blow out and a last secret.' },
   { id: 'babyshower', title: 'Baby Shower', blurb: 'Seemantham and Godh Bharai invitations for the little one on the way.' },
   { id: 'naming', title: 'Naming Ceremony', blurb: 'Namakaranam invitations with an interactive name reveal.' },
+  { id: 'firstbirthday', title: 'First Birthday', blurb: 'Adorable first-birthday invitations with a month-by-month first year, a cake smash and RSVP.' },
   { id: 'family', title: 'Family Functions', blurb: 'One configurable system for housewarmings, engagements and every family occasion.' },
 ];
 

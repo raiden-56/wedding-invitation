@@ -1,7 +1,7 @@
 # The Invitation Atelier
 
 A dashboard of bespoke, cinematic Indian invitation and wishes websites — weddings, birthdays, baby shower,
-naming ceremony and family functions. Every design is its own React app; the dashboard cards open them.
+naming ceremony, first birthday and family functions. Every design is its own React app; the dashboard cards open them.
 
 **Live:** <https://raiden-56.github.io/wedding-invitation/>
 
@@ -26,6 +26,10 @@ Built with **React 19, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, Lenis
 | Baby Shower | Little Miracle (Seemantham) | `apps/baby-shower` | 5181 | `/baby-shower/` |
 | Naming Ceremony | Little Star (Namakaranam) | `apps/naming-ceremony` | 5182 | `/naming-ceremony/` |
 | Family Functions | Celebrate (configurable) | `apps/family-function` | 5183 | `/family-function/` |
+| First Birthday | Twinkle Little Star | `apps/fb-twinkle` | 5184 | `/first-birthday-star/` |
+| First Birthday | Wild ONE (Jungle Safari) | `apps/fb-jungle` | 5185 | `/first-birthday-jungle/` |
+| First Birthday | ONE-derland (Pastel Rainbow) | `apps/fb-onederland` | 5186 | `/first-birthday-onederland/` |
+| First Birthday | Under the Sea | `apps/fb-sea` | 5187 | `/first-birthday-sea/` |
 
 ## Run it
 
@@ -46,6 +50,7 @@ Each app keeps all its content in **one data file** — names, dates, venues, st
 - Weddings: `apps/<design>/src/data/wedding.js`
 - Birthdays: `apps/birthday-*/src/data/birthday.js`
 - Baby shower / naming ceremony: `apps/<design>/src/data/event.js`
+- First birthday: `apps/fb-*/src/data/party.js` (baby name, 12 monthly milestones with photos, "all about me" facts, party, RSVP)
 
 **Dates** are ISO strings with the venue offset (`2027-02-13T09:15:00+05:30`); they drive the displayed times,
 countdowns and calendar files. Birthdays use `'MM-DD'` and count down to the next one (or celebrate on the day).
@@ -53,11 +58,11 @@ countdowns and calendar files. Birthdays use `'MM-DD'` and count down to the nex
 **Photos** are Unsplash placeholders served responsively. Use your own by dropping files into the app's `public/photos/`
 and referencing them as `'/photos/name.jpg'`.
 
-**Music** (birthday, baby shower, naming ceremony): starts only after the visitor taps, with play/pause and mute
-controls. With `music: null` a built-in music-box melody plays (Happy Birthday or a lullaby, both public domain, no file
+**Music** (birthday, first birthday, baby shower, naming ceremony, family function): starts only after the visitor taps, with play/pause and mute
+controls. With `music: null` a built-in music-box melody plays (Happy Birthday, Twinkle Twinkle or a lullaby, all public domain, no file
 needed). To use your own song, put an mp3 in `public/music/` and set `music: '/music/song.mp3'`.
 
-**RSVP** (Botanical Garden, Bollywood): set `rsvp.whatsapp` (country code + number) and `rsvp.email` — the form composes
+**RSVP** (Botanical Garden, Bollywood, every first birthday): set `rsvp.whatsapp` (country code + number) and `rsvp.email` — the form composes
 the reply and opens WhatsApp or the mail app.
 
 **Name reveal** (naming ceremony): `nameReveal.enabled: false` hides it; `keepSecret: true` shows "The Name Will Be
@@ -74,6 +79,7 @@ src/utils/format.js       Venue-time-zone dates, birthdayStatus()
 src/utils/rsvp.js         WhatsApp / email RSVP links
 src/components/           Img, Lightbox, SiteNav, Reveal / ImageReveal / Line motion primitives
 src/celebration/          Background music, confetti & fireworks, Floaters, Cake, GiftBox, Envelope, useTypewriter
+src/firstbirthday/        FirstBirthdayApp: shared first-birthday sections themed by each app's colour tokens
 vite.js                   Shared Vite config: local ports vs GitHub Pages sub-folders
 ```
 

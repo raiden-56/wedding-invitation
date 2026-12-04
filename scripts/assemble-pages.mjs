@@ -19,6 +19,10 @@ const dirs = {
   babyshower: 'baby-shower',
   naming: 'naming-ceremony',
   celebrate: 'family-function',
+  fbTwinkle: 'fb-twinkle',
+  fbJungle: 'fb-jungle',
+  fbOnederland: 'fb-onederland',
+  fbSea: 'fb-sea',
 };
 
 const out = '_site';

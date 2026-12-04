@@ -67,6 +67,13 @@ function Shape({ kind, color }) {
         <path d="M10 0 C18 6 18 18 10 24 C2 18 2 6 10 0Z" fill={color} />
       </svg>
     );
+  if (kind === 'bubbles')
+    return (
+      <svg viewBox="0 0 24 24" className="h-full w-full">
+        <circle cx="12" cy="12" r="10.5" fill={color} fillOpacity=".18" stroke={color} strokeOpacity=".7" strokeWidth="1.2" />
+        <ellipse cx="8.5" cy="8" rx="3" ry="2" fill="#fff" opacity=".8" transform="rotate(-30 8.5 8)" />
+      </svg>
+    );
   if (kind === 'stars')
     return (
       <svg viewBox="0 0 24 24" className="h-full w-full">

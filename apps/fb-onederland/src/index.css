@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@source "../../../packages/shared/src";
+
+@theme {
+  --color-bg: #fff7fb;
+  --color-surface: #ffffff;
+  --color-soft: #fde6f0;
+  --color-primary: #e05a92;
+  --color-accent: #8fd3f4;
+  --color-ink: #4a2e4f;
+  --color-muted: #8e7393;
+  --color-butter: #f8d878;
+  --color-mint: #a8e6cf;
+  --color-lilac: #c9b6f2;
+
+  --font-display: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+}
+::selection {
+  background: #fde6f0;
+}
+.dreamsky {
+  background: linear-gradient(180deg, #dff3fd 0%, #fde6f0 60%, #fff7fb 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

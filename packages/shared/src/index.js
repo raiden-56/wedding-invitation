@@ -13,3 +13,4 @@ export { SiteNav } from './components/SiteNav.jsx';
 export { useBackgroundMusic, MusicControl, MELODIES } from './celebration/music.jsx';
 export { burst, fireworks, heartsBurst, Floaters, useTypewriter } from './celebration/effects.jsx';
 export { Cake, Envelope, GiftBox } from './celebration/props.jsx';
+export { FirstBirthdayApp, FBButton, FBHeading } from './firstbirthday/FirstBirthday.jsx';
